@@ -257,13 +257,14 @@ script:
     then:
       - if:
           condition:
-            - switch.is_on: relayLightsCentre
+            switch.is_on: relayLightsCentre
           then:
             - switch.turn_off: relayLightsCentre
           else:
             - switch.turn_on: relayLightsCentre
             - delay: ${lightsDuration}
             - switch.turn_off: relayLightsCentre
+
   - id: toggleOutsideLights
     then:
       - script.stop: toggleOutsideLightsRemote
@@ -290,3 +291,4 @@ script:
             - delay: ${lightsDuration}
             - switch.turn_off: relayLightsOutside              
             - switch.turn_off: relayLightsOutside2
+              
