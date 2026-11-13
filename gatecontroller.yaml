@@ -60,7 +60,114 @@ mcp23017:
 # -----------------------------------------------------------------------------
 # Binary Sensors
 # -----------------------------------------------------------------------------
+binary_sensor:
+  - platform: gpio
+    id: btnOutsideLightRemote
+    name: "Button Outside Lights (Remote)"
+    pin:
+      mcp23xxx: mcpInputs
+      number: 8
+      mode:
+        input: true
+        pullup: true
+      inverted: true
+    on_press:
+      then:
+        - logger.log: "BtnOutsideLight (Remote)!"
+  - platform: gpio
+    id: btnGateRemote
+    name: "Button poort (Remote)"
+    pin:
+      mcp23xxx: mcpInputs
+      number: 9
+      mode:
+        input: true
+        pullup: true
+      inverted: true
+    on_press:
+      then:
+        - logger.log: "btnGate (Remote)!"
+  - platform: gpio
+    id: btnCentreLightRemote
+    name: "Button centraal licht (Remote)"
+    pin:
+      mcp23xxx: mcpInputs
+      number: 6       
+      mode:
+        input: true
+        pullup: true
+      inverted: true
+    on_press:
+      then:
+        - logger.log: "btnCentreLights (Remote)!"
+  - platform: gpio
+    id: btnBarnGateRemote
+    name: "Button poort schuur (Remote)"
+    pin:
+      mcp23xxx: mcpInputs
+      number: 7
+      mode:
+        input: true
+        pullup: true
+      inverted: true
+    on_press:
+      then:
+        - logger.log: "btnCentreLights (Remote)!"
+  - platform: gpio
+    id: btnOutsideLight
+    name: "Button Outside Lights"
+    pin:
+      mcp23xxx: mcpInputs
+      number: 1
+      mode:
+        input: true
+        pullup: true
+      inverted: true
+    on_press:
+      then:
+        - logger.log: "BtnOutsideLight!"
+  - platform: gpio
+    id: btnSideLight
+    name: "Button zijkant licht"
+    pin:
+      mcp23xxx: mcpInputs
+      number: 0
+      mode:
+        input: true
+        pullup: true
+      inverted: true
+    on_press:
+      then:
+        - logger.log: "btnSideLights!"
+  - platform: gpio
+    id: btnCentreLight
+    name: "Button centraal licht"
+    pin:
+      mcp23xxx: mcpInputs
+      number: 2
+      mode:
+        input: true
+        pullup: true
+      inverted: true
+    on_press:
+      then:
+        - logger.log: "btnCentreLight!"
+  - platform: gpio
+    id: btnBarnGate
+    name: "Button poort schuur"
+    pin:
+      mcp23xxx: mcpInputs
+      number: 3
+      mode:
+        input: true
+        pullup: true
+      inverted: true
+    on_press:
+      then:
+        - logger.log: "btnBarnGate!"
 
+          
+          
 # -----------------------------------------------------------------------------
 # Switches
 # -----------------------------------------------------------------------------
