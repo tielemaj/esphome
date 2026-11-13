@@ -6,7 +6,8 @@ substitutions:
   device_friendly_name: GateController
   device_wifi_name: GateController
   device_sampling_time: 60s
-
+  lightsDuration: 5s #15min
+  
 # -----------------------------------------------------------------------------
 # Common Packages
 # -----------------------------------------------------------------------------
@@ -153,6 +154,7 @@ binary_sensor:
     on_press:
       then:
         - logger.log: "btnCentreLight!"
+        - script.execute: toggleCentreLights
   - platform: gpio
     id: btnBarnGate
     name: "Button poort schuur"
@@ -245,3 +247,19 @@ script:
       - switch.turn_on: relayBarnGate
       - delay: 1s
       - switch.turn_off: relayBarnGate
+
+  - id: toggleCentreLights
+    then:
+      - script.stop: toggleCentreLightsRemote
+      - switch.toggle: relayLightsCentre
+  - id: toggleCentreLightsRemote
+    then:
+      - if:
+          condition:
+            - switch.is_on: relayLightsCentre
+          then:
+            - switch.turn_off: relayLightsCentre
+          else:
+            - switch.turn_on: relayLightsCentre
+            - delay: ${lightsDuration}
+            - switch.turn_off: relayLightsCentre
