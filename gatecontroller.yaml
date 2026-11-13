@@ -75,7 +75,7 @@ binary_sensor:
     on_press:
       then:
         - logger.log: "BtnOutsideLight (Remote)!"
-        - script.execute: toggleCentreLightsRemote
+        - script.execute: toggleOutsideLightsRemote
   - platform: gpio
     id: btnGateRemote
     name: "Button poort (Remote)"
@@ -102,6 +102,7 @@ binary_sensor:
     on_press:
       then:
         - logger.log: "btnCentreLights (Remote)!"
+        - script.execute: toggleCentreLightsRemote
   - platform: gpio
     id: btnBarnGateRemote
     name: "Button poort schuur (Remote)"
@@ -129,6 +130,7 @@ binary_sensor:
     on_press:
       then:
         - logger.log: "BtnOutsideLight!"
+        - script.execute: toggleOutsideLights
   - platform: gpio
     id: btnSideLight
     name: "Button zijkant licht"
@@ -142,6 +144,7 @@ binary_sensor:
     on_press:
       then:
         - logger.log: "btnSideLights!"
+        - script.execute: toggleSideLights
   - platform: gpio
     id: btnCentreLight
     name: "Button centraal licht"
@@ -248,6 +251,10 @@ script:
       - switch.turn_on: relayBarnGate
       - delay: 1s
       - switch.turn_off: relayBarnGate
+
+  - id: toggleSideLights
+    then:
+      - switch.toggle: relayLightsSide
 
   - id: toggleCentreLights
     then:
