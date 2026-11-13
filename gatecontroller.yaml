@@ -112,7 +112,8 @@ binary_sensor:
       inverted: true
     on_press:
       then:
-        - logger.log: "btnCentreLights (Remote)!"
+        - logger.log: "btnBarnGate (Remote)!"
+        - script.execute: toggleBarnGate          
   - platform: gpio
     id: btnOutsideLight
     name: "Button Outside Lights"
@@ -165,13 +166,82 @@ binary_sensor:
     on_press:
       then:
         - logger.log: "btnBarnGate!"
-
-          
+        - script.execute: toggleBarnGate
           
 # -----------------------------------------------------------------------------
 # Switches
 # -----------------------------------------------------------------------------
-#switch:
-#  - platform: gpio
-#    name: "Fan"
-#    pin: GPIO5
+switch:
+  - platform: gpio
+    id: relayBarnGate
+    name: "Switch Barn Gate"
+    pin:
+      mcp23xxx: mcpRelays
+      number: 2
+      mode:
+        output: true
+      inverted: false
+  - platform: gpio
+    id: relayLightsCentre
+    name: "Switch LightsCentre"
+    pin:
+      mcp23xxx: mcpRelays
+      number: 3
+      mode:
+        output: true
+      inverted: false
+  - platform: gpio
+    id: relayLightsSide
+    name: "Switch LightsSide"
+    pin:
+      mcp23xxx: mcpRelays
+      number: 1
+      mode:
+        output: true
+      inverted: false
+  - platform: gpio
+    id: relayLightsOutside
+    name: "Switch LightsOutside"
+    pin:
+      mcp23xxx: mcpRelays
+      number: 4
+      mode:
+        output: true
+      inverted: false
+  - platform: gpio
+    id: relayLightsOutside2
+    name: "Switch LightsOutside2"
+    pin:
+      mcp23xxx: mcpRelays
+      number: 0
+      mode:
+        output: true
+      inverted: false
+  - platform: gpio
+    id: relayGateOpen
+    name: "Switch Gate Open"
+    pin:
+      mcp23xxx: mcpRelays
+      number: 5
+      mode:
+        output: true
+      inverted: false
+  - platform: gpio
+    id: relayGateClose
+    name: "Switch Gate Close"
+    pin:
+      mcp23xxx: mcpRelays
+      number: 6
+      mode:
+        output: true
+      inverted: false
+
+# -----------------------------------------------------------------------------
+# Scripts
+# -----------------------------------------------------------------------------
+script:
+  - id: toggleBarnGate
+    then:
+      - switch.turn_on: relayBarnGate
+      - delay: 1s
+      - switch.turn_off: relayBarnGate
