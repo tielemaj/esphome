@@ -75,6 +75,7 @@ binary_sensor:
     on_press:
       then:
         - logger.log: "BtnOutsideLight (Remote)!"
+        - script.execute: toggleCentreLightsRemote
   - platform: gpio
     id: btnGateRemote
     name: "Button poort (Remote)"
