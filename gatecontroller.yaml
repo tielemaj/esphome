@@ -264,3 +264,29 @@ script:
             - switch.turn_on: relayLightsCentre
             - delay: ${lightsDuration}
             - switch.turn_off: relayLightsCentre
+  - id: toggleOutsideLights
+    then:
+      - script.stop: toggleOutsideLightsRemote
+      - switch.toggle: relayLightsOutside
+      - if:
+          condition:
+            - switch.is_on: relayLightsOutside
+          then:
+            - switch.turn_on: relayLightsOutside2
+          else:
+            - switch.turn_off: relayLightsOutside2
+  - id: toggleOutsideLightsRemote
+    then:
+      - if:
+          condition:
+            - switch.is_on: relayLightsOutside
+            - switch.is_on: relayLightsOutside2
+          then:
+            - switch.turn_off: relayLightsOutside
+            - switch.turn_off: relayLightsOutside2
+          else:
+            - switch.turn_on: relayLightsOutside
+            - switch.turn_on: relayLightsOutside2
+            - delay: ${lightsDuration}
+            - switch.turn_off: relayLightsOutside              
+            - switch.turn_off: relayLightsOutside2
