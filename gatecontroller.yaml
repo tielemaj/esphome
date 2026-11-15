@@ -241,6 +241,14 @@ switch:
       mode:
         output: true
       inverted: false
+  - platform: gpio
+    id: RESET
+    name: "Reset"
+    pin:
+      number: D8
+      mode:
+        output: true
+      inverted: false
 
 # -----------------------------------------------------------------------------
 # Scripts
