@@ -33,7 +33,7 @@ packages:
 i2c:
   sda: GPIO04
   scl: GPIO05
-  scan: true
+  #scan: true
   id: bus_a
 
 mcp23017:
