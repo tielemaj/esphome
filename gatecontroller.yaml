@@ -27,6 +27,13 @@ packages:
     vars:
       version: 3
 
+esphome:
+  on_boot:
+    priority: 800 # Voert de reset uit voordat I²C en de MCP23017 worden geïnitialiseerd
+    then:
+      - switch.turn_on: mcp23017_reset
+      - delay: 10ms
+      - switch.turn_off: mcp23017_reset
 # -----------------------------------------------------------------------------
 # Custom Device Configuration
 # -----------------------------------------------------------------------------
@@ -241,15 +248,14 @@ switch:
       mode:
         output: true
       inverted: false
+
   - platform: gpio
-    id: RESET
-    name: "Reset"
+    id: mcp23017_reset
+    name: "MCP23017 Reset"
     pin:
-      number: D8
-      mode:
-        output: true
-      inverted: false
-    restore_mode: ALWAYS_ON
+      number: GPIO15
+      inverted: true # Maakt aansturen logischer (uit = normaal bedrijf/HIGH, aan = reset/LOW)
+    restore_mode: ALWAYS_OFF
 
 # -----------------------------------------------------------------------------
 # Scripts
