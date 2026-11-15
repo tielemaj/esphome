@@ -31,8 +31,8 @@ packages:
 # Custom Device Configuration
 # -----------------------------------------------------------------------------
 i2c:
-  sda: D1
-  scl: D2
+  sda: GPIO4
+  scl: GPIO5
   #scan: true
   id: bus_a
 
@@ -249,6 +249,7 @@ switch:
       mode:
         output: true
       inverted: false
+    restore_mode: ALWAYS_ON
 
 # -----------------------------------------------------------------------------
 # Scripts
