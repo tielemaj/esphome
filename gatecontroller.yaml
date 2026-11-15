@@ -31,8 +31,8 @@ packages:
 # Custom Device Configuration
 # -----------------------------------------------------------------------------
 i2c:
-  sda: D2
-  scl: D1
+  sda: D1
+  scl: D2
   #scan: true
   id: bus_a
 
