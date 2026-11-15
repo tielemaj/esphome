@@ -31,8 +31,8 @@ packages:
 # Custom Device Configuration
 # -----------------------------------------------------------------------------
 i2c:
-  sda: GPIO04
-  scl: GPIO05
+  sda: D2
+  scl: D1
   #scan: true
   id: bus_a
 
