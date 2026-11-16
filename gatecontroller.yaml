@@ -191,10 +191,34 @@ binary_sensor:
 # -----------------------------------------------------------------------------
 output:
   - platform: gpio
+    id: relayLightsSide
+    pin:
+      mcp23xxx: mcpRelays
+      number: 1
+      mode:
+        output: true
+      inverted: true
+  - platform: gpio
     id: relayLightsCentre
     pin:
       mcp23xxx: mcpRelays
       number: 3
+      mode:
+        output: true
+      inverted: true
+  - platform: gpio
+    id: relayLightsOutside
+    pin:
+      mcp23xxx: mcpRelays
+      number: 4
+      mode:
+        output: true
+      inverted: true
+  - platform: gpio
+    id: relayLightsOutside2
+    pin:
+      mcp23xxx: mcpRelays
+      number: 0
       mode:
         output: true
       inverted: true
@@ -205,9 +229,20 @@ output:
 light:
   - platform: binary
     id: lightsCentre
-    name: "Switch LightsCentre"
+    name: "Lights Centre"
     output: relayLightsCentre
-    
+  - platform: binary
+    id: lightsSide
+    name: "Lights Side"
+    output: relayLightsSide
+  - platform: binary
+    id: lightsOutside
+    name: "Lights Outside"
+    output: relayLightsOutside
+    on_turn_on:
+      - output.turn_on: relayLightsOutside2
+    on_turn_off:
+      - output.turn_off: relayLightsOutside2
 # -----------------------------------------------------------------------------
 # Switches
 # -----------------------------------------------------------------------------
@@ -218,42 +253,6 @@ switch:
     pin:
       mcp23xxx: mcpRelays
       number: 2
-      mode:
-        output: true
-      inverted: true
-#  - platform: gpio
-#    id: relayLightsCentre
-#    name: "Switch LightsCentre"
-#    pin:
-#      mcp23xxx: mcpRelays
-#      number: 3
-#      mode:
-#        output: true
-#      inverted: true
-  - platform: gpio
-    id: relayLightsSide
-    name: "Switch LightsSide"
-    pin:
-      mcp23xxx: mcpRelays
-      number: 1
-      mode:
-        output: true
-      inverted: true
-  - platform: gpio
-    id: relayLightsOutside
-    name: "Switch LightsOutside"
-    pin:
-      mcp23xxx: mcpRelays
-      number: 4
-      mode:
-        output: true
-      inverted: true
-  - platform: gpio
-    id: relayLightsOutside2
-    name: "Switch LightsOutside2"
-    pin:
-      mcp23xxx: mcpRelays
-      number: 0
       mode:
         output: true
       inverted: true
@@ -283,6 +282,7 @@ switch:
       number: GPIO15
       inverted: true # Maakt aansturen logischer (uit = normaal bedrijf/HIGH, aan = reset/LOW)
     restore_mode: ALWAYS_OFF
+    internal: true
 
 # -----------------------------------------------------------------------------
 # Scripts
@@ -298,7 +298,7 @@ script:
   - id: toggleSideLights
     mode: restart
     then:
-      - switch.toggle: relayLightsSide
+      - light.toggle: lightsSide
 
   - id: toggleCentreLights
     mode: restart
@@ -322,28 +322,17 @@ script:
     mode: restart
     then:
       - script.stop: toggleOutsideLightsRemote
-      - switch.toggle: relayLightsOutside
-      - if:
-          condition:
-            - switch.is_on: relayLightsOutside
-          then:
-            - switch.turn_on: relayLightsOutside2
-          else:
-            - switch.turn_off: relayLightsOutside2
+      - light.toggle: lightsOutside
   - id: toggleOutsideLightsRemote
     mode: restart
     then:
       - if:
           condition:
-            - switch.is_on: relayLightsOutside
-            - switch.is_on: relayLightsOutside2
+            - light.is_on: lightsOutside
           then:
-            - switch.turn_off: relayLightsOutside
-            - switch.turn_off: relayLightsOutside2
+            - light.turn_off: lightsOutside
           else:
-            - switch.turn_on: relayLightsOutside
-            - switch.turn_on: relayLightsOutside2
+            - light.turn_on: lightsOutside
             - delay: ${lightsDuration}
-            - switch.turn_off: relayLightsOutside              
-            - switch.turn_off: relayLightsOutside2
+            - light.turn_off: lightsOutside              
               
