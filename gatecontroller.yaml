@@ -97,7 +97,7 @@ binary_sensor:
       mode:
         input: true
         pullup: true
-      inverted: true
+      inverted: false
     on_press:
       then:
         - logger.log: "btnGate (Remote)!"
@@ -110,7 +110,7 @@ binary_sensor:
       mode:
         input: true
         pullup: true
-      inverted: true
+      inverted: false
     on_press:
       then:
         - logger.log: "btnCentreLights (Remote)!"
@@ -124,7 +124,7 @@ binary_sensor:
       mode:
         input: true
         pullup: true
-      inverted: true
+      inverted: false
     on_press:
       then:
         - logger.log: "btnBarnGate (Remote)!"
