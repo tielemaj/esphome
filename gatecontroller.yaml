@@ -83,7 +83,7 @@ binary_sensor:
       mode:
         input: true
         pullup: true
-      inverted: true
+      inverted: false
     on_press:
       then:
         - logger.log: "BtnOutsideLight (Remote)!"
