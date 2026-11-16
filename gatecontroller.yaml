@@ -6,7 +6,7 @@ substitutions:
   device_friendly_name: GateController
   device_wifi_name: GateController
   device_sampling_time: 60s
-  lightsDuration: 10s #15min
+  lightsDuration: 15min
   
 # -----------------------------------------------------------------------------
 # Common Packages
