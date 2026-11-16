@@ -6,7 +6,7 @@ substitutions:
   device_friendly_name: GateController
   device_wifi_name: GateController
   device_sampling_time: 60s
-  lightsDuration: 5s #15min
+  lightsDuration: 10s #15min
   
 # -----------------------------------------------------------------------------
 # Common Packages
@@ -204,7 +204,7 @@ switch:
     name: "Switch LightsCentre"
     pin:
       mcp23xxx: mcpRelays
-      number: 11 #3
+      number: 3
       mode:
         output: true
       inverted: true
@@ -267,20 +267,24 @@ switch:
 # -----------------------------------------------------------------------------
 script:
   - id: toggleBarnGate
+    mode: restart
     then:
       - switch.turn_on: relayBarnGate
       - delay: 1s
       - switch.turn_off: relayBarnGate
 
   - id: toggleSideLights
+    mode: restart
     then:
       - switch.toggle: relayLightsSide
 
   - id: toggleCentreLights
+    mode: restart
     then:
       - script.stop: toggleCentreLightsRemote
       - switch.toggle: relayLightsCentre
   - id: toggleCentreLightsRemote
+    mode: restart
     then:
       - if:
           condition:
@@ -293,6 +297,7 @@ script:
             - switch.turn_off: relayLightsCentre
 
   - id: toggleOutsideLights
+    mode: restart
     then:
       - script.stop: toggleOutsideLightsRemote
       - switch.toggle: relayLightsOutside
@@ -304,6 +309,7 @@ script:
           else:
             - switch.turn_off: relayLightsOutside2
   - id: toggleOutsideLightsRemote
+    mode: restart
     then:
       - if:
           condition:
