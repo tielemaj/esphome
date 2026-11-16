@@ -50,10 +50,10 @@ i2c:
 
 mcp23017:
   - id: 'mcpRelays'
-    address: 0x01
+    address: 0x21
 
   - id: 'mcpInputs'
-    address: 0x00
+    address: 0x20
 
 # -----------------------------------------------------------------------------
 # Sensors
