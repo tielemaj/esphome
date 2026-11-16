@@ -204,7 +204,7 @@ switch:
     name: "Switch LightsCentre"
     pin:
       mcp23xxx: mcpRelays
-      number: 3
+      number: 11 #3
       mode:
         output: true
       inverted: false
