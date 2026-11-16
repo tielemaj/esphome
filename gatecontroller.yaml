@@ -31,8 +31,8 @@ esphome:
   on_boot:
     priority: 800 # Voert de reset uit voordat I²C en de MCP23017 worden geïnitialiseerd
     then:
-      - switch.turn_on: mcp23017_reset
-      - delay: 10ms
+#      - switch.turn_on: mcp23017_reset
+#      - delay: 10ms
       - switch.turn_off: mcp23017_reset
 # -----------------------------------------------------------------------------
 # Custom Device Configuration
