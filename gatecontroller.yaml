@@ -187,6 +187,28 @@ binary_sensor:
         - script.execute: toggleBarnGate
           
 # -----------------------------------------------------------------------------
+# Output
+# -----------------------------------------------------------------------------
+output:
+  - platform: gpio
+    id: relayLightsCentre
+    pin:
+      mcp23xxx: mcpRelays
+      number: 3
+      mode:
+        output: true
+      inverted: true
+
+# -----------------------------------------------------------------------------
+# Lights
+# -----------------------------------------------------------------------------
+light:
+  - platform: binary
+    id: lightsCentre
+    name: "Switch LightsCentre"
+    output: relayLightsCentre
+    
+# -----------------------------------------------------------------------------
 # Switches
 # -----------------------------------------------------------------------------
 switch:
@@ -199,15 +221,15 @@ switch:
       mode:
         output: true
       inverted: true
-  - platform: gpio
-    id: relayLightsCentre
-    name: "Switch LightsCentre"
-    pin:
-      mcp23xxx: mcpRelays
-      number: 3
-      mode:
-        output: true
-      inverted: true
+#  - platform: gpio
+#    id: relayLightsCentre
+#    name: "Switch LightsCentre"
+#    pin:
+#      mcp23xxx: mcpRelays
+#      number: 3
+#      mode:
+#        output: true
+#      inverted: true
   - platform: gpio
     id: relayLightsSide
     name: "Switch LightsSide"
@@ -282,19 +304,19 @@ script:
     mode: restart
     then:
       - script.stop: toggleCentreLightsRemote
-      - switch.toggle: relayLightsCentre
+      - light.toggle: lightsCentre
   - id: toggleCentreLightsRemote
     mode: restart
     then:
       - if:
           condition:
-            switch.is_on: relayLightsCentre
+            light.is_on: lightsCentre
           then:
-            - switch.turn_off: relayLightsCentre
+            - light.turn_off: lightsCentre
           else:
-            - switch.turn_on: relayLightsCentre
+            - light.turn_on: lightsCentre
             - delay: ${lightsDuration}
-            - switch.turn_off: relayLightsCentre
+            - light.turn_off: lightsCentre
 
   - id: toggleOutsideLights
     mode: restart
