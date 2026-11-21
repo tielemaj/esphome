@@ -39,13 +39,13 @@ time:
 # Status led
 status_led:
   pin:
-    number: GPIO2
+    number: GPIO2 #D4
     inverted: true
 
 # I2C settings
 i2c:
-  sda: GPIO4
-  scl: GPIO5
+  sda: GPIO4 #D2
+  scl: GPIO5 #D1
   scan: true
   id: ${device_internal_name}_i2c
 

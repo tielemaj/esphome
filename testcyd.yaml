@@ -1,0 +1,231 @@
+# -----------------------------------------------------------------------------
+# Substitution Variables
+# -----------------------------------------------------------------------------
+substitutions:
+  device_internal_name: testcyd
+  device_friendly_name: TestCyd
+  device_wifi_name: testcyd
+  device_sampling_time: 30s
+
+# -----------------------------------------------------------------------------
+# Common Packages
+# -----------------------------------------------------------------------------
+packages:
+  # ---------------------------------------------------------------------------
+  # Board
+  # ---------------------------------------------------------------------------
+  board: !include boards/esp32/esp32s.yaml
+  settings: !include common/core/settings.yaml
+
+  # ---------------------------------------------------------------------------
+  # Network
+  # ---------------------------------------------------------------------------
+  wifi: !include common/network/wifi.yaml
+  webserver: !include
+    file: common/network/webserver.yaml
+    vars:
+      version: 3
+#  bluetooth: !include common/network/bluetooth_tracker.yaml
+esphome:
+  on_boot:
+    - delay: 5s
+    - lvgl.widget.hide: boot_screen
+
+# -----------------------------------------------------------------------------
+# Custom Device Configuration
+# -----------------------------------------------------------------------------
+spi:
+  - id: spi_tft
+    clk_pin: GPIO14
+    mosi_pin: GPIO13
+    miso_pin:
+      number: GPIO12
+      ignore_strapping_warning: true
+  - id: spi_touch
+    clk_pin: GPIO25
+    mosi_pin: GPIO32
+    miso_pin: GPIO39
+
+# -----------------------------------------------------------------------------
+# Image
+# -----------------------------------------------------------------------------
+image:
+  - platform: file
+    file: https://media.esphome.io/logo/logo.png
+    id: boot_logo
+    resize: 200x200
+    type: RGB565
+    transparency: alpha_channel
+
+# -----------------------------------------------------------------------------
+# Output
+# -----------------------------------------------------------------------------
+output:
+  - platform: ledc
+    pin: GPIO21
+    id: backlight_pwm
+    
+  - platform: ledc
+    pin:
+      number: GPIO4
+      inverted: true
+    id: led_red
+  - platform: ledc
+    pin:
+      number: GPIO16
+      inverted: true
+    id: led_green
+  - platform: ledc
+    pin:
+      number: GPIO17
+      inverted: true
+    id: led_blue
+    
+# -----------------------------------------------------------------------------
+# Lights
+# -----------------------------------------------------------------------------
+light:
+  - platform: monochromatic
+    output: backlight_pwm
+    name: "Display Backlight"
+    id: back_light
+    restore_mode: ALWAYS_ON
+
+  - platform: rgb
+    name: "Onboard RGB LED"
+    id: onboard_led
+    red: led_red
+    green: led_green
+    blue: led_blue
+    restore_mode: ALWAYS_OFF
+
+# -----------------------------------------------------------------------------
+# Sensors
+# -----------------------------------------------------------------------------
+#sensor:
+#  - platform: adc
+#    pin: GPIO34
+#    name: "Omgevingslicht"
+#    id: light_sensor
+#    attenuation: 12db
+#    unit_of_measurement: "%"
+#    accuracy_decimals: 0
+#    update_interval: 1s
+#    filters:
+#      - calibrate_linear:
+#          - 2.8 -> 0.0    # Pas 2.8 aan naar jouw gemeten waarde in het donker
+#          - 0.2 -> 100.0  # Pas 0.2 aan naar jouw gemeten waarde in fel licht
+#      - clamp:
+#          min_value: 0
+#          max_value: 100
+# -----------------------------------------------------------------------------
+# Display
+# -----------------------------------------------------------------------------
+display:
+  - id: main_display
+    platform: mipi_spi
+    model: esp32-2432S028-9342
+    spi_id: spi_tft
+    cs_pin:
+      number: 15
+      ignore_strapping_warning: true
+    dc_pin:
+      number: 2
+      ignore_strapping_warning: true
+
+# -----------------------------------------------------------------------------
+# Touchscreen
+# -----------------------------------------------------------------------------
+touchscreen:
+  - platform: xpt2046
+    id: my_touchscreen
+    spi_id: spi_touch
+    cs_pin: GPIO33
+    interrupt_pin: GPIO36
+    update_interval: 50ms
+    threshold: 400
+    calibration:
+      x_min: 280
+      x_max: 3860
+      y_min: 340
+      y_max: 3860
+    transform:
+      swap_xy: true
+      mirror_x: true
+      mirror_y: true
+
+# -----------------------------------------------------------------------------
+# Lvgl
+# -----------------------------------------------------------------------------
+lvgl:
+  displays:
+    - main_display
+  touchscreens:
+    - my_touchscreen
+  buffer_size: 20%
+  update_interval: 30ms
+
+  theme:
+    dark_mode: true
+    obj:
+      bg_color: 0x1F2937
+      bg_opa: 30%
+      radius: 8
+      border_color: 0x4B5563
+      border_width: 1
+
+  top_layer:
+    scrollbar_mode: "OFF"
+    widgets:
+      - obj:
+          id: boot_screen
+          x: 0
+          y: 0
+          width: 100%
+          height: 100%
+          bg_color: 0xffffff
+          bg_opa: COVER
+          radius: 0
+          pad_all: 0
+          border_width: 0
+          widgets:
+            - image:
+                align: CENTER
+                src: boot_logo
+                y: -50
+            - spinner:
+                align: CENTER
+                y: 50
+                height: 50
+                width: 50
+                spin_time: 1s
+                arc_length: 60deg
+                arc_width: 8
+                indicator:
+                  #arc_color: 0x18bcf2
+                  arc_width: 8
+          on_press:
+            - lvgl.widget.hide: boot_screen
+      
+  pages:
+    - id: main_page
+      bg_color: 0x111111
+      widgets:
+        - label:
+            text: "CYD LVGL Dashboard"
+            align: TOP_MID
+            y: 25
+            text_color: 0xFFFFFF
+        - button:
+            id: btn_led
+            width: 180
+            height: 60
+            align: CENTER
+            checkable: true
+            on_click:
+              then:
+                - light.toggle: onboard_led
+            widgets:
+              - label:
+                  text: "LED Aan / Uit"
+                  align: CENTER
