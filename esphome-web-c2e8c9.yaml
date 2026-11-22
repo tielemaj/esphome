@@ -4,7 +4,7 @@
 substitutions:
   device_internal_name: sonoff_basic_1
   device_friendly_name: SonOff Basic R2 (1)
-  device_wifi_name: SonOfBasic1
+#  device_wifi_name: SonOfBasic1
   device_sampling_time: 60s
   
   # -----------------------------------------------------------------------------
