@@ -12,7 +12,7 @@ substitutions:
   upload_tft_automatically: true
   wakeup_with_button_press: true  # Wake the display when a hardware button is pressed  
   api_encryption_key: !secret api_encryption_key
-  #ota_encryption: true
+  ota_encryption: true
 # Customization area
 ##### My customization - Start #####
 # Enable Home Assistant API
