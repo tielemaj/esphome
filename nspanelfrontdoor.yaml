@@ -35,3 +35,26 @@ packages:
       # - esphome/nspanel_esphome_addon_climate_cool.yaml
       # - esphome/nspanel_esphome_addon_climate_dual.yaml
       # - esphome/nspanel_esphome_addon_cover.yaml
+
+
+# Define the wake-up button. Use pin 14 for left button or pin 27 for right button
+deep_sleep:
+  wakeup_pin:
+    number: 14
+    allow_other_uses: true
+  wakeup_pin_mode: INVERT_WAKEUP
+
+binary_sensor:
+  - id: !extend left_button
+    pin:
+      allow_other_uses: true
+
+time:
+  - id: !extend time_provider
+    on_time:
+      - hours: 23
+        minutes: 0
+        seconds: 0
+        then:
+          - deep_sleep.enter:
+              sleep_duration: 7h      
