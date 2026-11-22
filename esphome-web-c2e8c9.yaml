@@ -15,7 +15,7 @@ packages:
   # Board
   # ---------------------------------------------------------------------------
   board: !include
-    file: boards/esp8266/SonOff_S26.yaml
+    file: boards/esp8266/SonOffBasicR2.yaml
     vars:
       restorefromflash: true
   settings: !include common/core/settings.yaml
@@ -45,6 +45,3 @@ captive_portal: !remove
 # -----------------------------------------------------------------------------
 # Switches
 # -----------------------------------------------------------------------------
-switch:
-  - id: !extend "relay"
-    restore_mode: RESTORE_DEFAULT_OFF
