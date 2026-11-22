@@ -22,6 +22,8 @@ web_server:
   auth:
     username: !secret web_server_user
     password: !secret web_server_password
+ota:
+  - platform: web_server
     
 packages:
   remote_package:
