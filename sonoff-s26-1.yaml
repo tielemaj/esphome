@@ -49,8 +49,8 @@ switch:
   - id: !extend "relay"
     restore_mode: RESTORE_DEFAULT_OFF
 
-ota:
-  - platform: esphome
-    password: !secret ota_password
-    encryption:
-      allow_plaintext_upload: true    
+#ota:
+#  - platform: esphome
+#    password: !secret ota_password
+#    encryption:
+#      allow_plaintext_upload: true    
