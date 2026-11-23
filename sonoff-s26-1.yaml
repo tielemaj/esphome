@@ -48,3 +48,8 @@ captive_portal: !remove
 switch:
   - id: !extend "relay"
     restore_mode: RESTORE_DEFAULT_OFF
+
+ota:
+  - platform: esphome
+    encryption:
+      allow_plaintext_upload: true    
