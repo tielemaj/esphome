@@ -1,64 +1,51 @@
+substitutions:
+  device_internal_name: smartgatewayp1
+  device_friendly_name: smart_gateway_p1
+  device_wifi_name: smartgatewayp1
+  device_sampling_time: 60s
+  device_description: "Smart Gateways Smart Meter Gateway"
+  
 esphome:
-  name: smartgatewayp1
-  friendly_name: smart_gateway_p1
-  name_add_mac_suffix: false
   project:
     name: smartgateways.smartmeter
     version: "1.0"
 
-substitutions:
-  device_name: smartgatewayp1
-  device_description: "Smart Gateways Smart Meter Gateway"
-
 esp32:
   board: nodemcu-32s
   framework:
-    type: arduino
+    type: esp-idf
 
-# Enable logging
-logger:
+# -----------------------------------------------------------------------------
+# Common Packages
+# -----------------------------------------------------------------------------
+packages:
+  # ---------------------------------------------------------------------------
+  # Board
+  # ---------------------------------------------------------------------------
+  settings: !include common/core/settings.yaml
 
-# Enable Home Assistant API
-api:
-  encryption:
-    key: "ga1VIxvUly/RGc+xxaJKbxPIt0s6+bXyqvpWUTE7FuE="
-
-ota:
-  - platform: esphome
-    password: "55ed8162cc46bd09607fc5d9ddcfd7f1"
-
-wifi:
-  ssid: !secret wifi_ssid
-  password: !secret wifi_password
-
-# Enable fallback hotspot (captive portal) in case wifi connection fails
-  ap:
-    ssid: "Smart Gateways Smart Meter"
-    password: "smartgateways"
-
-captive_portal:
-
-web_server:
-  port: 80
-
+  # ---------------------------------------------------------------------------
+  # Network
+  # ---------------------------------------------------------------------------
+  wifi: !include common/network/wifi.yaml
+  webserver: !include
+    file: common/network/webserver.yaml
+    vars:
+      version: 3
+  
+# -----------------------------------------------------------------------------
+# UART
+# -----------------------------------------------------------------------------
 uart:
   baud_rate: 115200
   rx_pin:
     number: GPIO18
     inverted: true
   rx_buffer_size: 3000
-#  data_bits: 8
-#  parity: NONE
-#  stop_bits: 1
 
-# enable the next lines if you want to debug
-#  debug:
-#    direction: RX
-#    after:
-#      delimiter: "\r\n"
-#    sequence:
-#      - lambda: UARTDebug::log_string(direction, bytes);
-
+# -----------------------------------------------------------------------------
+# DSMR
+# -----------------------------------------------------------------------------
 dsmr:
   max_telegram_length: 3000
   id: dsmr_instance
@@ -66,6 +53,9 @@ dsmr:
 # enable the next line if you encounter crc checksum mismatch errors (for some swedish and lithuanian meters)
 #  crc_check: false
 
+# -----------------------------------------------------------------------------
+# Switches
+# -----------------------------------------------------------------------------
 switch:
   - platform: gpio
     name: "Built-in LED"
@@ -83,10 +73,7 @@ interval:
               condition:
                 api.connected:
               then:
-                - switch.turn_on: led_wifi_connected
-                - delay: 200ms
                 - switch.turn_off: led_wifi_connected
-                - delay: 200ms
               else:
                 - switch.turn_on: led_wifi_connected
                 - delay: 500ms
@@ -162,13 +149,3 @@ text_sensor:
       name: "DSMR Identification"
     p1_version:
       name: "DSMR Version"
-  - platform: wifi_info
-    ip_address:
-      name: "Smart Gateways SmartMeter IP Address"
-    ssid:
-      name: "Smart Gateways SmartMeter Wi-Fi SSID"
-    bssid:
-      name: "Smart Gateways SmartMeter Wi-Fi BSSID"
-  - platform: version
-    name: "ESPHome Version"
-    hide_timestamp: false
