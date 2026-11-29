@@ -50,8 +50,6 @@ dsmr:
   max_telegram_length: 3000
   id: dsmr_instance
   receive_timeout: 200ms
-# enable the next line if you encounter crc checksum mismatch errors (for some swedish and lithuanian meters)
-#  crc_check: false
 
 # -----------------------------------------------------------------------------
 # Switches
