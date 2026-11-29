@@ -147,8 +147,9 @@ sensor:
     power_returned_l3:
       name: "Power Produced Phase 3"
       accuracy_decimals: 3
-#    gas_delivered:
-#      name: "Gas Consumed"
+    active_energy_import_current_average_demand:
+      name: "Peak Tariff"
+      
   - platform: uptime
     name: "SmartMeter Uptime"
   - platform: wifi_signal
