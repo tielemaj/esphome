@@ -310,9 +310,9 @@ lvgl:
                   id: arc_thermostat
                   align: CENTER
                   x: 0
-                  y: -4
-                  width: 230
-                  height: 230
+                  y: 0
+                  width: 225
+                  height: 225
                   adjustable: true
                   value: 20
                   min_value: 4
@@ -327,6 +327,9 @@ lvgl:
                   knob:
                     bg_color: 0xFFFFFF
                     border_width: 0
+                  pad_top: 5
+                  pad_left: 5
+                  pad_right: 5
                   on_value:
                     - lvgl.label.update:
                         id: lbl_target_temp
@@ -343,68 +346,6 @@ lvgl:
                           data:
                             entity_id: climate.woonkamer_boven_woonkamer_boven
                             temperature: !lambda 'return x / 10.0;'
-              # - arc:
-              #     id: arc_track
-              #     align: CENTER
-              #     y: -4
-              #     width: 230
-              #     height: 230
-              #     adjustable: false
-              #     value: 100
-              #     min_value: 0
-              #     max_value: 100
-              #     arc_width: 26
-              #     arc_rounded: true
-              #     arc_color: 0x0D1117
-              #     indicator:
-              #       arc_color: 0x245D91
-              #       arc_width: 26
-              #       arc_rounded: true
-              #     knob:
-              #       bg_color: 0x0D1117
-              #       border_width: 0
-              # - arc:
-              #     id: arc_delta
-              #     align: CENTER
-              #     y: -4
-              #     width: 230
-              #     height: 230
-              #     adjustable: false
-              #     value: 100
-              #     min_value: 0
-              #     max_value: 100
-              #     arc_width: 26
-              #     arc_rounded: true
-              #     arc_color: 0x0D1117
-              #     indicator:
-              #       arc_color: 0xFF7626
-              #       arc_width: 26
-              #       arc_rounded: true
-              #     knob:
-              #       bg_color: 0x0D1117
-              #       border_width: 0
-              # - obj:
-              #     id: obj_current_marker
-              #     align: TOP_LEFT
-              #     x: 0
-              #     y: 0
-              #     width: 14
-              #     height: 14
-              #     radius: 7
-              #     bg_color: 0x6E3517
-              #     border_width: 0
-              #     pad_all: 0
-              # - obj:
-              #     id: obj_target_marker
-              #     align: TOP_LEFT
-              #     x: 0
-              #     y: 0
-              #     width: 34
-              #     height: 34
-              #     radius: 17
-              #     bg_color: 0xF8FAFC
-              #     border_width: 0
-              #     pad_all: 0
               - label:
                   id: lbl_target_temp
                   text: "--.-°"
