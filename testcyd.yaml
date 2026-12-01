@@ -147,7 +147,29 @@ sensor:
             text:
               format: "%.1f°"
               args: [ 'x' ]
-        
+# -----------------------------------------------------------------------------
+# Binary Sensors
+# -----------------------------------------------------------------------------
+binary_sensor:
+  - platform: homeassistant
+    id: trvWoonkamerActief
+    name: "Trv Woonkamer Boven Actief"
+    entity_id: binary_sensor.woonkamer_boven_woonkamer_boven_trv_woonkamer_actief
+    on_state:
+      then:
+        - if:
+            condition:
+              binary_sensor.is_on: trvWoonkamerActief
+            then:
+              - lvgl.arc.update:
+                  id: arc_thermostat
+                  knob:
+                    bg_color: 0x00FF00 # Groen als de sensor AAN is
+            else:
+              - lvgl.arc.update:
+                  id: arc_thermostat
+                  knob:
+                    bg_color: 0xFFFFFF
 
 #  - platform: adc
 #    pin: GPIO34
@@ -212,32 +234,40 @@ font:
     id: font_tiny
     size: 16
     glyphs: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789 .:-_/%+°"
-  - file: "gfonts://Montserrat"
-    id: font_small
-    size: 20
-    glyphs: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789 .:-_/%+°"
+  # - file: "gfonts://Montserrat"
+  #   id: font_small
+  #   size: 20
+  #   glyphs: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789 .:-_/%+°"
   - file: "gfonts://Montserrat"
     id: font_medium
     size: 28
     glyphs: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789 .:-_/%+°"
-  - file: "https://cdn.jsdelivr.net/npm/@mdi/font@7.4.47/fonts/materialdesignicons-webfont.ttf"
-    id: font_icon
-    size: 28
-    glyphs:
-      - "\U000F0210"
-      - "\U000F0425"
-      - "\U000F05AA"
-      - "\U000F0599"
-      - "\U000F0717"
-      - "\U000F1796"
-      - "\U000F1A45"
-      - "\U000F081D"
-      - "\U000F146F"
-      - "\U000F1470"
-      - "\U000F1472"
-      - "\U000F1473"
-      - "\U000F1474"
-      - "\U000F171D"
+  - file: "https://github.com/Templarian/MaterialDesign-Webfont/raw/v7.4.47/fonts/materialdesignicons-webfont.ttf"
+    id: mdi_font
+    size: 32
+    bpp: 4 # Anti-aliasing instelling (1 tot 8). 4 of 8 geeft mooie ronde randen.
+    glyphs: #https://pictogrammers.com/library/mdi/icon/home-lightning-bolt-outline/
+      - "\U000F06B7" # mdi:menu-up-outline
+      - "\U000F06B6" # mdi:menu-down-outline
+  
+  # - file: "https://cdn.jsdelivr.net/npm/@mdi/font@7.4.47/fonts/materialdesignicons-webfont.ttf"
+  #   id: font_icon
+  #   size: 28
+  #   glyphs:
+  #     - "\U000F0210"
+  #     - "\U000F0425"
+  #     - "\U000F05AA"
+  #     - "\U000F0599"
+  #     - "\U000F0717"
+  #     - "\U000F1796"
+  #     - "\U000F1A45"
+  #     - "\U000F081D"
+  #     - "\U000F146F"
+  #     - "\U000F1470"
+  #     - "\U000F1472"
+  #     - "\U000F1473"
+  #     - "\U000F1474"
+  #     - "\U000F171D"
 # -----------------------------------------------------------------------------
 # Lvgl
 # -----------------------------------------------------------------------------
@@ -388,24 +418,10 @@ lvgl:
                     - label:
                         align: CENTER
                         text_color: 0xFFFFFF
-                        text_font: font_target
-                        text: "-"
-                  on_click:
-                    then:
-                      - logger.log: "Click up"
-                      - lvgl.arc.update:
-                          id: arc_thermostat
-                          value: !lambda "return lv_arc_get_value(id(arc_thermostat)) - 1;"
-                      - lvgl.label.update:
-                          id: lbl_target_temp
-                          text:
-                            format: "%.1f°"
-                            args: [ 'lv_arc_get_value(id(arc_thermostat)) / 10.0' ]
-                      - homeassistant.action:
-                          action: climate.set_temperature
-                          data:
-                            entity_id: climate.woonkamer_boven_woonkamer_boven
-                            temperature: !lambda "return lv_arc_get_value(id(arc_thermostat)) / 10.0;"
+                        text_font: mdi_font
+                        text: "\U000F06B6"
+                  on_pressing:
+                    - script.execute: decreaseTemp
               - button:
                   id: lv_button_temp_up
                   x: 0
@@ -417,21 +433,45 @@ lvgl:
                     - label:
                         align: CENTER
                         text_color: 0xFFFFFF
-                        text_font: font_target
-                        text: "+"
-                  on_click:
-                    then:
-                      - logger.log: "Click up"
-                      - lvgl.arc.update:
-                          id: arc_thermostat
-                          value: !lambda "return lv_arc_get_value(id(arc_thermostat)) + 1;"
-                      - lvgl.label.update:
-                          id: lbl_target_temp
-                          text:
-                            format: "%.1f°"
-                            args: [ 'lv_arc_get_value(id(arc_thermostat)) / 10.0' ]
-                      - homeassistant.action:
-                          action: climate.set_temperature
-                          data:
-                            entity_id: climate.woonkamer_boven_woonkamer_boven
-                            temperature: !lambda "return lv_arc_get_value(id(arc_thermostat)) / 10.0;"
+                        text_font: mdi_font
+                        text: "\U000F06B7"
+                  on_pressing:
+                    - script.execute: increaseTemp
+
+script:
+  - id: increaseTemp
+    mode: single # Zorgt dat de actie pas opnieuw start als de delay voorbij is
+    then:
+      - logger.log: "Knop + wordt ingedrukt gehouden!"
+      - lvgl.arc.update:
+          id: arc_thermostat
+          value: !lambda "return lv_arc_get_value(id(arc_thermostat)) + 1;"
+      - lvgl.label.update:
+          id: lbl_target_temp
+          text:
+            format: "%.1f°"
+            args: [ 'lv_arc_get_value(id(arc_thermostat)) / 10.0' ]
+      - homeassistant.action:
+          action: climate.set_temperature
+          data:
+            entity_id: climate.woonkamer_boven_woonkamer_boven
+            temperature: !lambda "return lv_arc_get_value(id(arc_thermostat)) / 10.0;"
+      - delay: 100ms # Snelheid van herhaling (5 keer per seconde)
+  - id: decreaseTemp
+    mode: single # Zorgt dat de actie pas opnieuw start als de delay voorbij is
+    then:
+      - logger.log: "Knop  - wordt ingedrukt gehouden!"
+      - lvgl.arc.update:
+          id: arc_thermostat
+          value: !lambda "return lv_arc_get_value(id(arc_thermostat)) - 1;"
+      - lvgl.label.update:
+          id: lbl_target_temp
+          text:
+            format: "%.1f°"
+            args: [ 'lv_arc_get_value(id(arc_thermostat)) / 10.0' ]
+      - homeassistant.action:
+          action: climate.set_temperature
+          data:
+            entity_id: climate.woonkamer_boven_woonkamer_boven
+            temperature: !lambda "return lv_arc_get_value(id(arc_thermostat)) / 10.0;"
+      - delay: 100ms # Snelheid van herhaling (5 keer per seconde)
