@@ -1,0 +1,3 @@
+packages:
+  binarysensors: !include binarysensors.yaml
+  sensors: !include sensors.yaml

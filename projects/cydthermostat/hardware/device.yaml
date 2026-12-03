@@ -1,0 +1,56 @@
+# -----------------------------------------------------------------------------
+# Custom Device Configuration
+# -----------------------------------------------------------------------------
+spi:
+  - id: spi_tft
+    clk_pin: GPIO14
+    mosi_pin: GPIO13
+    miso_pin:
+      number: GPIO12
+      ignore_strapping_warning: true
+  - id: spi_touch
+    clk_pin: GPIO25
+    mosi_pin: GPIO32
+    miso_pin: GPIO39
+
+# -----------------------------------------------------------------------------
+# Output
+# -----------------------------------------------------------------------------
+output:
+  - platform: ledc
+    pin: GPIO21
+    id: backlight_pwm
+    
+  - platform: ledc
+    pin:
+      number: GPIO4
+      inverted: true
+    id: led_red
+  - platform: ledc
+    pin:
+      number: GPIO16
+      inverted: true
+    id: led_green
+  - platform: ledc
+    pin:
+      number: GPIO17
+      inverted: true
+    id: led_blue
+    
+# -----------------------------------------------------------------------------
+# Lights
+# -----------------------------------------------------------------------------
+light:
+  - platform: monochromatic
+    output: backlight_pwm
+    name: "Display Backlight"
+    id: back_light
+    restore_mode: ALWAYS_ON
+
+  - platform: rgb
+    name: "Onboard RGB LED"
+    id: onboard_led
+    red: led_red
+    green: led_green
+    blue: led_blue
+    restore_mode: ALWAYS_OFF

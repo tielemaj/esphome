@@ -1,0 +1,20 @@
+binary_sensor:
+  - platform: homeassistant
+    id: trvWoonkamerActief
+    name: "Trv Woonkamer Boven Actief"
+    entity_id: binary_sensor.woonkamer_boven_woonkamer_boven_trv_woonkamer_actief
+    on_state:
+      then:
+        - if:
+            condition:
+              binary_sensor.is_on: trvWoonkamerActief
+            then:
+              - lvgl.arc.update:
+                  id: arc_thermostat
+                  knob:
+                    bg_color: 0x00FF00 # Groen als de sensor AAN is
+            else:
+              - lvgl.arc.update:
+                  id: arc_thermostat
+                  knob:
+                    bg_color: 0xFFFFFF

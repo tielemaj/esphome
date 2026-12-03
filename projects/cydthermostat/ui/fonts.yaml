@@ -1,0 +1,20 @@
+font:
+  - file: "gfonts://Montserrat"
+    id: font_target
+    size: 50
+    glyphs: "0123456789.-°+"
+  - file: "gfonts://Montserrat"
+    id: font_tiny
+    size: 16
+    glyphs: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789 .:-_/%+°"
+  - file: "gfonts://Montserrat"
+    id: font_medium
+    size: 28
+    glyphs: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789 .:-_/%+°"
+  - file: "https://github.com/Templarian/MaterialDesign-Webfont/raw/v7.4.47/fonts/materialdesignicons-webfont.ttf"
+    id: mdi_font
+    size: 32
+    bpp: 4 # Anti-aliasing instelling (1 tot 8). 4 of 8 geeft mooie ronde randen.
+    glyphs: #https://pictogrammers.com/library/mdi/icon/home-lightning-bolt-outline/
+      - "\U000F06B7" # mdi:menu-up-outline
+      - "\U000F06B6" # mdi:menu-down-outline

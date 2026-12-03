@@ -1,0 +1,37 @@
+script:
+  - id: increaseTemp
+    mode: single # Zorgt dat de actie pas opnieuw start als de delay voorbij is
+    then:
+      - logger.log: "Knop + wordt ingedrukt gehouden!"
+      - lvgl.arc.update:
+          id: arc_thermostat
+          value: !lambda "return lv_arc_get_value(id(arc_thermostat)) + 1;"
+      - lvgl.label.update:
+          id: lbl_target_temp
+          text:
+            format: "%.1f°"
+            args: [ 'lv_arc_get_value(id(arc_thermostat)) / 10.0' ]
+      - homeassistant.action:
+          action: climate.set_temperature
+          data:
+            entity_id: climate.woonkamer_boven_woonkamer_boven
+            temperature: !lambda "return lv_arc_get_value(id(arc_thermostat)) / 10.0;"
+      - delay: 100ms # Snelheid van herhaling (5 keer per seconde)
+  - id: decreaseTemp
+    mode: single # Zorgt dat de actie pas opnieuw start als de delay voorbij is
+    then:
+      - logger.log: "Knop  - wordt ingedrukt gehouden!"
+      - lvgl.arc.update:
+          id: arc_thermostat
+          value: !lambda "return lv_arc_get_value(id(arc_thermostat)) - 1;"
+      - lvgl.label.update:
+          id: lbl_target_temp
+          text:
+            format: "%.1f°"
+            args: [ 'lv_arc_get_value(id(arc_thermostat)) / 10.0' ]
+      - homeassistant.action:
+          action: climate.set_temperature
+          data:
+            entity_id: climate.woonkamer_boven_woonkamer_boven
+            temperature: !lambda "return lv_arc_get_value(id(arc_thermostat)) / 10.0;"
+      - delay: 100ms # Snelheid van herhaling (5 keer per seconde)

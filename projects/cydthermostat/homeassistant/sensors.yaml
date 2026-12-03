@@ -1,0 +1,45 @@
+sensor:
+  - platform: homeassistant
+    id: tempWoonkamer
+    name: "Temperature Woonkamer Boven"
+    entity_id: sensor.sensorwoonkamerboven_temperature
+    on_value:
+      then:
+        - lvgl.label.update: 
+            id: lbl_current_temp
+            text:
+              format: "%.1f °C"
+              args: [ 'x' ]
+  - platform: homeassistant
+    id: minTempWoonkamer
+    name: "Min Temperature Woonkamer Boven"
+    entity_id: climate.woonkamer_boven_woonkamer_boven
+    attribute: min_temp
+    on_value:
+      - lvgl.arc.update:
+          id: arc_thermostat
+          min_value: !lambda "return round(x * 10.0);"
+  - platform: homeassistant
+    id: maxTempWoonkamer
+    name: "Max Temperature Woonkamer Boven"
+    entity_id: climate.woonkamer_boven_woonkamer_boven
+    attribute: max_temp
+    on_value:
+      - lvgl.arc.update:
+          id: arc_thermostat
+          max_value: !lambda "return round(x * 10.0);"
+  - platform: homeassistant
+    id: setTempWoonkamer
+    name: "Set Temperature Woonkamer Boven"
+    entity_id: climate.woonkamer_boven_woonkamer_boven
+    attribute: temperature
+    on_value:
+      then:
+        - lvgl.arc.update: 
+            id: arc_thermostat
+            value: !lambda 'return round(x * 10.0);'
+        - lvgl.label.update: 
+            id: lbl_target_temp
+            text:
+              format: "%.1f°"
+              args: [ 'x' ]

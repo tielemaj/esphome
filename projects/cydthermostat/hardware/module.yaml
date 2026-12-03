@@ -1,0 +1,4 @@
+packages:
+    device: !include device.yaml
+    display: !include display.yaml
+    touchscreen: !include touchscreen.yaml

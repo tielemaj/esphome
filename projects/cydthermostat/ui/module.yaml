@@ -1,0 +1,10 @@
+esphome:
+  on_boot:
+    - delay: 5s
+    - lvgl.widget.hide: boot_screen
+
+packages:
+  fonts: !include fonts.yaml
+  images: !include images.yaml
+  lvgl: !include lvgl.yaml
+  scripts: !include scripts.yaml

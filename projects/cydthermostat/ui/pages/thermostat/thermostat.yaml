@@ -1,0 +1,122 @@
+id: main_page
+on_swipe_left:
+- lvgl.page.next:
+    animation: OUT_LEFT
+    time: 300ms
+on_swipe_right:
+- lvgl.page.previous:
+    animation: OUT_RIGHT
+    time: 300ms
+bg_color: 0x111111
+widgets:
+- obj:
+    id: obj_arc_slider
+    x: 0
+    y: 20
+    width: 240
+    height: 240
+    bg_opa: TRANSP
+    border_width: 0
+    pad_all: 0
+    widgets:
+        - arc:
+            id: arc_thermostat
+            align: CENTER
+            x: 0
+            y: 0
+            width: 225
+            height: 225
+            adjustable: true
+            value: 20
+            min_value: 4
+            max_value: 30
+            arc_width: 26
+            arc_rounded: true
+            arc_color: 0x292929
+            indicator:
+                arc_color: 0xFF6F22
+                arc_width: 26
+                arc_rounded: true
+            knob:
+                bg_color: 0xFFFFFF
+                border_width: 0
+            pad_top: 5
+            pad_left: 5
+            pad_right: 5
+            on_value:
+                - lvgl.label.update:
+                    id: lbl_target_temp
+                    text:
+                        format: "%.1f°"
+                        args: [ 'x / 10.0' ]
+            on_release:
+                then:
+                    - logger.log:
+                        format: "Nieuwe arc waarde: %.0f"
+                        args: [ 'x / 10.0' ]
+                    - homeassistant.action:
+                        action: climate.set_temperature
+                        data:
+                            entity_id: climate.woonkamer_boven_woonkamer_boven
+                            temperature: !lambda 'return x / 10.0;'
+        - label:
+            id: lbl_target_temp
+            text: "--.-°"
+            text_font: font_target
+            text_color: 0xFFFFFF
+            align: CENTER
+            y: -30
+        - label:
+            text: "ROOM"
+            text_font: font_tiny
+            text_color: 0x64748B
+            align: CENTER
+            y: 56
+        - label:
+            id: lbl_current_temp
+            text: "--.-°"
+            text_font: font_medium
+            text_color: 0xFF6F22
+            align: CENTER
+            y: 88
+
+- obj:
+    id: obj_buttons
+    x: 0
+    y: 0
+    width: 240
+    height: 60
+    align: BOTTOM_MID
+    bg_opa: TRANSP
+    border_width: 0
+    widgets:
+        - button:
+            id: lv_button_temp_down
+            x: 0
+            y: 0
+            width: 100
+            height: 40
+            align: LEFT_MID
+            widgets:
+            - label:
+                align: CENTER
+                text_color: 0xFFFFFF
+                text_font: mdi_font
+                text: "\U000F06B6"
+            on_pressing:
+            - script.execute: decreaseTemp
+        - button:
+            id: lv_button_temp_up
+            x: 0
+            y: 0
+            width: 100
+            height: 40
+            align: RIGHT_MID
+            widgets:
+            - label:
+                align: CENTER
+                text_color: 0xFFFFFF
+                text_font: mdi_font
+                text: "\U000F06B7"
+            on_pressing:
+            - script.execute: increaseTemp

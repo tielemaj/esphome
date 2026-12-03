@@ -1,0 +1,11 @@
+display:
+  - id: main_display
+    platform: mipi_spi
+    model: esp32-2432S028-9342
+    spi_id: spi_tft
+    cs_pin:
+      number: 15
+      ignore_strapping_warning: true
+    dc_pin:
+      number: 2
+      ignore_strapping_warning: true
