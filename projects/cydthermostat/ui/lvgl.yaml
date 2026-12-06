@@ -28,5 +28,6 @@ lvgl:
       - !include layers/bootscreen.yaml
 
   pages:
-    - !include pages/thermostat/thermostat.yaml
-    - !include pages/settings/settings.yaml
+    - !include pages/mainpage/mainpage.yaml
+    # - !include pages/thermostat/thermostat.yaml
+    # - !include pages/settings/settings.yaml

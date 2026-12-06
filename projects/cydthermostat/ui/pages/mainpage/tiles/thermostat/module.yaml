@@ -1,0 +1,7 @@
+id: tile_thermostat
+row: 0
+column: 0
+dir: HOR
+widgets:
+  - !include arc.yaml
+  - !include buttons.yaml

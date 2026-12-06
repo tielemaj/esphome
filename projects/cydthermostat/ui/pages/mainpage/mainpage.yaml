@@ -1,0 +1,25 @@
+id: mainpage
+pad_all: 0
+scrollbar_mode: "OFF"
+widgets:
+  - tileview:
+      id: lv_tileview_1
+      x: 0
+      y: 0
+      width: 240
+      height: 320
+      align: CENTER
+      on_scroll_begin:
+        - lvgl.widget.update:
+            id: arc_thermostat
+            state:
+              disabled: true
+      # Zodra het swipen klaar is, maak de arc weer bedienbaar
+      on_scroll_end:
+        - lvgl.widget.update:
+            id: arc_thermostat
+            state:
+              disabled: false
+      tiles:
+        - !include tiles/thermostat/module.yaml
+        - !include tiles/settings/module.yaml

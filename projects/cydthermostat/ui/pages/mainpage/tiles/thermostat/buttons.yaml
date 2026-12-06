@@ -1,0 +1,41 @@
+obj:
+  id: obj_buttons
+  x: 0
+  y: 0
+  width: 240
+  height: 60
+  align: BOTTOM_MID
+  bg_opa: TRANSP
+  border_width: 0
+  scrollbar_mode: "OFF"
+  widgets:
+      - button:
+          id: lv_button_temp_down
+          x: 0
+          y: 0
+          width: 100
+          height: 40
+          align: LEFT_MID
+          widgets:
+          - label:
+              align: CENTER
+              text_color: 0xFFFFFF
+              text_font: mdi_font
+              text: "\U000F06B6"
+          on_pressing:
+          - script.execute: decreaseTemp
+      - button:
+          id: lv_button_temp_up
+          x: 0
+          y: 0
+          width: 100
+          height: 40
+          align: RIGHT_MID
+          widgets:
+          - label:
+              align: CENTER
+              text_color: 0xFFFFFF
+              text_font: mdi_font
+              text: "\U000F06B7"
+          on_pressing:
+          - script.execute: increaseTemp

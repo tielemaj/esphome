@@ -1,0 +1,18 @@
+obj:
+  id: lv_obj_header
+  x: 0
+  y: 0
+  width: 280
+  height: 25
+  align: TOP_MID
+  pad_all: 0
+  widgets:
+      - label:
+          id: lbl_header
+          x: 0
+          y: 0
+          width: 240
+          height: 20
+          align: TOP_MID
+          text: "Settings"
+          text_align: CENTER
