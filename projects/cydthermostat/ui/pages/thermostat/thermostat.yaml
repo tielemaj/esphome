@@ -1,12 +1,4 @@
 id: main_page
-on_swipe_left:
-- lvgl.page.next:
-    animation: OUT_LEFT
-    time: 300ms
-on_swipe_right:
-- lvgl.page.previous:
-    animation: OUT_RIGHT
-    time: 300ms
 bg_color: 0x111111
 widgets:
 - obj:

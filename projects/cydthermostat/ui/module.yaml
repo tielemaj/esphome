@@ -2,6 +2,7 @@ esphome:
   on_boot:
     - delay: 5s
     - lvgl.widget.hide: boot_screen
+    - lvgl.widget.show: lv_obj_navbuttons
 
 packages:
   fonts: !include fonts.yaml

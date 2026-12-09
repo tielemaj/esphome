@@ -26,8 +26,8 @@ lvgl:
     scrollbar_mode: "OFF"
     widgets:
       - !include layers/bootscreen.yaml
+      - !include layers/navigationbuttons.yaml
 
   pages:
     - !include pages/mainpage/mainpage.yaml
-    # - !include pages/thermostat/thermostat.yaml
-    # - !include pages/settings/settings.yaml
+    - !include pages/settings/settings.yaml

@@ -1,0 +1,46 @@
+obj:
+  id: lv_obj_navbuttons
+  x: 0
+  y: 0
+  width: 240
+  height: 20
+  align: TOP_MID
+  scrollbar_mode: "OFF"
+  bg_opa: TRANSP
+  border_width: 0
+  pad_all: 0
+  hidden: true
+  widgets:
+    - button:
+        id: lv_button_nav_prev
+        x: 0
+        y: 0
+        width: 20
+        height: 20
+        align: TOP_LEFT
+        widgets:
+          - label:
+              text_color: 0xFFFFFF
+              text_font: mdi_font
+              align: CENTER
+              text: "\U000F035E"
+        on_press:
+          then:
+            lvgl.page.previous:
+
+    - button:
+        id: lv_button_nav_next
+        x: 0
+        y: 0
+        width: 20
+        height: 20
+        align: TOP_RIGHT
+        widgets:
+          - label:
+              text_color: 0xFFFFFF
+              text_font: mdi_font
+              align: CENTER
+              text: "\U000F035F"
+        on_press:
+          then:
+            lvgl.page.next:

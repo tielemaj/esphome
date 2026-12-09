@@ -18,3 +18,5 @@ font:
     glyphs: #https://pictogrammers.com/library/mdi/icon/home-lightning-bolt-outline/
       - "\U000F06B7" # mdi:menu-up-outline
       - "\U000F06B6" # mdi:menu-down-outline
+      - "\U000F035E" # mdi:menu-left
+      - "\U000F035F" # mdi:menu-right
