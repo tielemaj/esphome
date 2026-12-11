@@ -1,0 +1,15 @@
+obj:
+  id: objsettings
+  x: 10
+  y: 30
+  width: 220
+  height: 175
+  pad_all: 5
+  scrollbar_mode: "OFF"
+  layout:
+      type: GRID
+      grid_rows: [CONTENT, CONTENT]
+      grid_columns: [FR(1)]
+      pad_row: 5
+  widgets:
+    - !include screentimeout.yaml

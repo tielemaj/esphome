@@ -1,7 +1,0 @@
-id: tile_settings
-row: 0
-column: 1
-dir: HOR
-widgets:
-  - !include header.yaml
-  - !include settings.yaml

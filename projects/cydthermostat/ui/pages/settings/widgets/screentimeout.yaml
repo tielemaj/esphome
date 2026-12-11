@@ -1,0 +1,35 @@
+obj:
+  id: lv_obj_slidertimeout
+  height: 60
+  pad_all: 0
+  grid_cell_x_align: STRETCH
+  scrollbar_mode: "OFF"
+  widgets:
+  - slider:
+      id: lv_slidertimeout
+      x: 15
+      y: 25
+      width: 150
+      height: 20
+      value: 15
+      min_value: 10
+      max_value: 180
+      radius: 9999
+      on_value:
+          - lvgl.widget.update: 
+              id: lv_slidertimeout
+          - lvgl.label.update: 
+              id: lv_label_screentimeoutvalue
+              text:
+                format: "%d s"
+                args: [int(x)]
+  - label:
+      id: lv_label_screentimeout
+      x: 15
+      y: 0
+      text: "Screen Timeout"
+  - label:
+      id: lv_label_screentimeoutvalue
+      x: 175
+      y: 25
+      text: ""

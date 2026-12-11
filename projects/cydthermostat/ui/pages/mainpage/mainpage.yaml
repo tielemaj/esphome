@@ -2,5 +2,5 @@ id: mainpage
 pad_all: 0
 scrollbar_mode: "OFF"
 widgets:
-  - !include tiles/thermostat/arc.yaml
-  - !include tiles/thermostat/buttons.yaml
+  - !include widgets/arc.yaml
+  - !include widgets/buttons.yaml
