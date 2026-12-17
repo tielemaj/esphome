@@ -1,4 +1,6 @@
 packages:
-    device: !include device.yaml
-    display: !include display.yaml
-    touchscreen: !include touchscreen.yaml
+  device: !include device.yaml
+  display: !include display.yaml
+  touchscreen: !include touchscreen.yaml
+  i2c: !include i2c.yaml
+  sensors: !include sensors.yaml

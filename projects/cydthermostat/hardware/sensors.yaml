@@ -1,0 +1,21 @@
+sensor:
+  - platform: aht10
+    address: 0x38
+    variant: AHT20
+    temperature:
+      name: "Temperatuur AHT20"
+      #accuracy_decimals: 1
+    humidity:
+      name: "Luchtvochtigheid AHT20"
+    update_interval: ${device_sampling_time}
+
+  - platform: bmp280_i2c
+    address: 0x77
+    temperature:
+      name: "Temperatuur BMP280"
+      oversampling: 16x
+      internal: True
+    pressure:
+      name: "Luchtdruk"
+      oversampling: 16x
+    update_interval: ${device_sampling_time}

@@ -1,0 +1,4 @@
+i2c:
+  sda: GPIO27
+  scl: GPIO22
+  scan: true
