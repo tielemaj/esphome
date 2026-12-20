@@ -1,0 +1,187 @@
+# -----------------------------------------------------------------------------
+# Substitution Variables
+# -----------------------------------------------------------------------------
+substitutions:
+  device_internal_name: testgate
+  device_friendly_name: testgate
+  device_wifi_name: testgate
+  device_sampling_time: 60s
+
+# -----------------------------------------------------------------------------
+# Common Packages
+# -----------------------------------------------------------------------------
+packages:
+  # ---------------------------------------------------------------------------
+  # Board
+  # ---------------------------------------------------------------------------
+  board: !include boards/esp8266/d1_mini.yaml
+  settings: !include common/core/settings.yaml
+
+  # ---------------------------------------------------------------------------
+  # Network
+  # ---------------------------------------------------------------------------
+  wifi: !include common/network/wifi.yaml
+  webserver: !include
+    file: common/network/webserver.yaml
+    vars:
+      version: 3
+
+# -----------------------------------------------------------------------------
+# Custom Device Configuration
+# -----------------------------------------------------------------------------
+status_led: !remove
+i2c: !remove
+uart: !remove
+spi: !remove
+
+# -----------------------------------------------------------------------------
+# Switches
+# -----------------------------------------------------------------------------
+#switch:
+#  - platform: gpio
+#    pin:
+#      number: D0
+#      inverted: true
+#      mode: output
+#    id: relay2
+#    internal: true
+
+
+output:
+  - platform: gpio
+    pin: 
+      number: D0
+      inverted: true      
+    id: outputrelay2
+  - platform: gpio
+    pin: 
+      number: D5
+      inverted: true      
+    id: outputrelay3
+  - platform: gpio
+    pin: 
+      number: D6
+      inverted: true      
+    id: outputrelay4
+  - platform: gpio
+    pin: 
+      number: D7
+      inverted: true      
+    id: outputrelay5
+  - platform: gpio
+    pin: 
+      number: D8
+      inverted: true      
+    id: outputrelay6
+
+button:
+  - platform: output
+    name: "relay2"
+    output: outputrelay2
+    duration: 500ms
+  - platform: output
+    name: "relay3"
+    output: outputrelay3
+    duration: 500ms
+  - platform: output
+    name: "relay4"
+    output: outputrelay4
+    duration: 500ms
+  - platform: output
+    name: "relay5"
+    output: outputrelay5
+    duration: 500ms
+  - platform: output
+    name: "relay6"
+    output: outputrelay6
+    duration: 500ms
+
+globals:
+  - id: vorige_freq
+    type: float
+    initial_value: '0.0'
+  - id: was_dalend
+    type: bool
+    initial_value: 'false'
+  - id: was_stijgend
+    type: bool
+    initial_value: 'false'
+    
+text_sensor:
+  - platform: template
+    id: poort_status
+    name: "PoortStatus"
+    
+sensor:
+  - platform: pulse_meter
+    pin: D2
+    name: "Frequentie"
+    unit_of_measurement: "Hz"
+    timeout: 5s  # Zet de waarde terug naar 0 Hz als er 5s geen puls is
+    filters:
+      - multiply: 0.01666667  # Deelt pulsen/minuut door 60 voor Hz
+    on_value:
+      then:
+        - lambda: |-
+            // Kleine marge (0.1 Hz) om kleine meetafwijkingen op te vangen
+            float marge = 0.1;
+
+            if (x == 0.0) {
+              // De timeout van 5s is bereikt (geen pulsen meer)
+              if (id(was_dalend)) {
+                id(poort_status).publish_state("Closed");
+              }
+              if (id(was_stijgend)) {
+                id(poort_status).publish_state("Open");
+              }
+              id(was_dalend) = false;
+              id(was_stijgend) = false;
+            } else if (x > id(vorige_freq) + marge) {
+              if (x - id(vorige_freq) < 4){
+                ESP_LOGD("custom", "x: %f", x);
+                ESP_LOGD("custom", "vorige_freq: %f", id(vorige_freq));
+                // Frequentie stijgt
+                id(poort_status).publish_state("opening");
+                id(was_dalend) = false;
+                id(was_stijgend) = true;
+              }
+            } else if (x < id(vorige_freq) - marge) {
+              // Frequentie daalt
+              id(poort_status).publish_state("closing");
+              id(was_dalend) = true;
+              id(was_stijgend) = false;
+            }
+
+            // Sla de huidige meting op voor de volgende vergelijking
+            id(vorige_freq) = x;
+            
+binary_sensor:
+#  - platform: gpio
+#    pin:
+#      number: D2
+#      inverted: false
+#      mode:
+#        input: true
+#    name: gatestate
+  - platform: gpio
+    pin:
+      number: D1
+      inverted: true
+      mode:
+        input: true
+        pullup: true
+    name: test    
+    on_click:
+      - min_length: 50ms
+        max_length: 350ms
+        then: 
+          - logger.log: "on_click"
+      - min_length: 500ms
+        max_length: 1s
+        then: 
+          - logger.log: "on_click long"
+    on_press:
+      then:
+        - logger.log: "on_press"
+
+
