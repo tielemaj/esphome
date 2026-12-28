@@ -109,24 +109,23 @@ sensor:
               id(was_dalend) = false;
               id(was_stijgend) = false;
             } else if (x > id(vorige_freq) + marge) {
-              if (x - id(vorige_freq) < 4){
+              //if (x - id(vorige_freq) < 4){
                 ESP_LOGD("custom", "x: %f", x);
                 ESP_LOGD("custom", "vorige_freq: %f", id(vorige_freq));
                 // Frequentie stijgt
-                id(ha_poort_status).publish_state("opening");
+                id(ha_poort_status).publish_state("Opening");
                 id(was_dalend) = false;
                 id(was_stijgend) = true;
-              }
+              //}
+              id(vorige_freq) = x;
             } else if (x < id(vorige_freq) - marge) {
               // Frequentie daalt
               id(ha_poort_status).publish_state("Closing");
               id(was_dalend) = true;
               id(was_stijgend) = false;
+              id(vorige_freq) = x;
             }
-  
-            // Sla de huidige meting op voor de volgende vergelijking
-            id(vorige_freq) = x;
-
+    
 # -----------------------------------------------------------------------------
 # Binary Sensors
 # -----------------------------------------------------------------------------
