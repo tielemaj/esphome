@@ -82,7 +82,7 @@ text_sensor:
 # -----------------------------------------------------------------------------
 sensor:
   - platform: pulse_meter
-    pin: D4
+    pin: D3
     name: "Frequentie"
     unit_of_measurement: "Hz"
     timeout: 5s  # Zet de waarde terug naar 0 Hz als er 5s geen puls is
