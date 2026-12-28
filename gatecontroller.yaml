@@ -89,7 +89,7 @@ sensor:
     pin: D3
     name: "Frequentie"
     unit_of_measurement: "Hz"
-    timeout: 5s  # Zet de waarde terug naar 0 Hz als er 5s geen puls is
+    timeout: 2s  # Zet de waarde terug naar 0 Hz als er 5s geen puls is
     filters:
       - multiply: 0.01666667  # Deelt pulsen/minuut door 60 voor Hz
     on_value:
