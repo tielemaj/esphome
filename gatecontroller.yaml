@@ -167,8 +167,18 @@ binary_sensor:
       inverted: false
     on_press:
       then:
-        - logger.log: "btnCentreLights (Remote)!"
-        - script.execute: toggleCentreLightsRemote
+        - logger.log: "btnCentreLights (Remote)!"        
+    on_click:
+      - min_length: 50ms
+        max_length: 350ms
+        then: 
+          - logger.log: "btnCentreLights (Remote)! on_click"
+          - script.execute: toggleCentreLightsRemote
+      - min_length: 500ms
+        max_length: 1s
+        then: 
+          - logger.log: "btnCentreLights (Remote)! on_click-long"
+          - script.execute: toggleSideLights
   - platform: gpio
     id: btnBarnGateRemote
     name: "Button poort schuur (Remote)"
