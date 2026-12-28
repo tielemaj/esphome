@@ -413,7 +413,6 @@ script:
             - light.turn_on: lightsSide
             - delay: ${lightsDuration}
             - light.turn_off: lightsSide
-
         
   - id: toggleCentreLights
     mode: restart
