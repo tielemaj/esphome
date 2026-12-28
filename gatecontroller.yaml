@@ -284,6 +284,22 @@ output:
       mode:
         output: true
       inverted: true
+  - platform: gpio
+    id: relayOutsideGateOpen
+    pin:
+      mcp23xxx: mcpRelays
+      number: 6
+      mode:
+        output: true
+      inverted: true
+  - platform: gpio
+    id: relayOutsideGateClose
+    pin:
+      mcp23xxx: mcpRelays
+      number: 7
+      mode:
+        output: true
+      inverted: true
 
 # -----------------------------------------------------------------------------
 # Lights
@@ -354,6 +370,16 @@ button:
     id: btnOutsideGate
     name: "btnOutsideGate"
     output: relayOutsideGate
+    duration: 500ms
+  - platform: output
+    id: btnOutsideGateOpen
+    name: "btnOutsideGateOpen"
+    output: relayOutsideGateOpen
+    duration: 500ms
+  - platform: output
+    id: btnOutsideGateClose
+    name: "btnOutsideGateClose"
+    output: relayOutsideGateClose
     duration: 500ms
 
 # -----------------------------------------------------------------------------
