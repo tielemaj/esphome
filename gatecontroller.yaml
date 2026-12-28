@@ -119,7 +119,7 @@ sensor:
               id(was_dalend) = true;
               id(was_stijgend) = false;
             }
-
+  
             // Sla de huidige meting op voor de volgende vergelijking
             id(vorige_freq) = x;
 
@@ -300,6 +300,14 @@ output:
       mode:
         output: true
       inverted: true
+  - platform: gpio
+    id: relayBarnGate
+    pin:
+      mcp23xxx: mcpRelays
+      number: 2
+      mode:
+        output: true
+      inverted: true
 
 # -----------------------------------------------------------------------------
 # Lights
@@ -327,33 +335,6 @@ light:
 # -----------------------------------------------------------------------------
 switch:
   - platform: gpio
-    id: relayBarnGate
-    name: "Switch Barn Gate"
-    pin:
-      mcp23xxx: mcpRelays
-      number: 2
-      mode:
-        output: true
-      inverted: true
-#  - platform: gpio
-#    id: relayOutsideGate
-#    name: "Switch Outside Gate"
-#    pin:
-#      mcp23xxx: mcpRelays
-#      number: 5
-#      mode:
-#        output: true
-#      inverted: true
-#  - platform: gpio
-#    id: relayGateClose
-#    name: "Switch Gate Close"
-#    pin:
-#      mcp23xxx: mcpRelays
-#      number: 6
-#      mode:
-#        output: true
-#      inverted: true
-  - platform: gpio
     id: mcp23017_reset
     name: "MCP23017 Reset"
     pin:
@@ -368,19 +349,28 @@ switch:
 button:
   - platform: output
     id: btnOutsideGate
-    name: "btnOutsideGate"
+    name: "Outside Gate Partial"
     output: relayOutsideGate
     duration: 500ms
+    internal: true
   - platform: output
     id: btnOutsideGateOpen
-    name: "btnOutsideGateOpen"
+    name: "Outside Gate Open"
     output: relayOutsideGateOpen
     duration: 500ms
+    internal: true
   - platform: output
     id: btnOutsideGateClose
-    name: "btnOutsideGateClose"
+    name: "Outside Gate Close"
     output: relayOutsideGateClose
     duration: 500ms
+    internal: true
+  - platform: output
+    id: btnBarnGateRelay
+    name: "Barn Gate"
+    output: relayBarnGate
+    duration: 500ms
+    internal: true
 
 # -----------------------------------------------------------------------------
 # Scripts
@@ -389,9 +379,7 @@ script:
   - id: toggleBarnGate
     mode: restart
     then:
-      - switch.turn_on: relayBarnGate
-      - delay: 1s
-      - switch.turn_off: relayBarnGate
+      - button.press: btnBarnGateRelay
 
   - id: toggleOutsideGate
     mode: restart
