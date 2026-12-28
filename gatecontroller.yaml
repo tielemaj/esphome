@@ -170,11 +170,11 @@ binary_sensor:
         - logger.log: "btnCentreLights (Remote)!"        
     on_click:
       - min_length: 50ms
-        max_length: 1s
+        max_length: 750ms
         then: 
           - logger.log: "btnCentreLights (Remote)! on_click"
           - script.execute: toggleCentreLightsRemote
-      - min_length: 1s
+      - min_length: 750ms
         max_length: 3s
         then: 
           - logger.log: "btnCentreLights (Remote)! on_click-long"
