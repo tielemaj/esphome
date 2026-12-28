@@ -56,19 +56,72 @@ mcp23017:
     address: 0x20
 
 # -----------------------------------------------------------------------------
+# Globals
+# -----------------------------------------------------------------------------
+globals:
+  - id: vorige_freq
+    type: float
+    initial_value: '0.0'
+  - id: was_dalend
+    type: bool
+    initial_value: 'false'
+  - id: was_stijgend
+    type: bool
+    initial_value: 'false'
+
+# -----------------------------------------------------------------------------
+# Text Sensors
+# -----------------------------------------------------------------------------
+text_sensor:
+  - platform: template
+    id: poort_status
+    name: "PoortStatus"
+
+# -----------------------------------------------------------------------------
 # Sensors
 # -----------------------------------------------------------------------------
-#sensor:
-#  - platform: dht
-#    pin: GPIO2
-#    model: DHT22
-#    temperature:
-#      name: "Berging Temperature"
-#      accuracy_decimals: 1
-#    humidity:
-#      name: "Berging Humidity"
-#      accuracy_decimals: 1
-#    update_interval: 60s
+sensor:
+  - platform: pulse_meter
+    pin: D4
+    name: "Frequentie"
+    unit_of_measurement: "Hz"
+    timeout: 5s  # Zet de waarde terug naar 0 Hz als er 5s geen puls is
+    filters:
+      - multiply: 0.01666667  # Deelt pulsen/minuut door 60 voor Hz
+    on_value:
+      then:
+        - lambda: |-
+            // Kleine marge (0.1 Hz) om kleine meetafwijkingen op te vangen
+            float marge = 0.1;
+
+            if (x == 0.0) {
+              // De timeout van 5s is bereikt (geen pulsen meer)
+              if (id(was_dalend)) {
+                id(poort_status).publish_state("Closed");
+              }
+              if (id(was_stijgend)) {
+                id(poort_status).publish_state("Open");
+              }
+              id(was_dalend) = false;
+              id(was_stijgend) = false;
+            } else if (x > id(vorige_freq) + marge) {
+              if (x - id(vorige_freq) < 4){
+                ESP_LOGD("custom", "x: %f", x);
+                ESP_LOGD("custom", "vorige_freq: %f", id(vorige_freq));
+                // Frequentie stijgt
+                id(poort_status).publish_state("opening");
+                id(was_dalend) = false;
+                id(was_stijgend) = true;
+              }
+            } else if (x < id(vorige_freq) - marge) {
+              // Frequentie daalt
+              id(poort_status).publish_state("closing");
+              id(was_dalend) = true;
+              id(was_stijgend) = false;
+            }
+
+            // Sla de huidige meting op voor de volgende vergelijking
+            id(vorige_freq) = x;
 
 # -----------------------------------------------------------------------------
 # Binary Sensors
@@ -101,6 +154,7 @@ binary_sensor:
     on_press:
       then:
         - logger.log: "btnGate (Remote)!"
+        - script.execute: toggleOutsideGate
   - platform: gpio
     id: btnCentreLightRemote
     name: "Button centraal licht (Remote)"
@@ -128,7 +182,7 @@ binary_sensor:
     on_press:
       then:
         - logger.log: "btnBarnGate (Remote)!"
-        - script.execute: toggleBarnGate          
+        - script.execute: toggleOutsideGate          
   - platform: gpio
     id: btnOutsideLight
     name: "Button Outside Lights"
@@ -222,6 +276,14 @@ output:
       mode:
         output: true
       inverted: true
+  - platform: gpio
+    id: relayOutsideGate
+    pin:
+      mcp23xxx: mcpRelays
+      number: 5
+      mode:
+        output: true
+      inverted: true
 
 # -----------------------------------------------------------------------------
 # Lights
@@ -243,6 +305,7 @@ light:
       - output.turn_on: relayLightsOutside2
     on_turn_off:
       - output.turn_off: relayLightsOutside2
+        
 # -----------------------------------------------------------------------------
 # Switches
 # -----------------------------------------------------------------------------
@@ -256,25 +319,24 @@ switch:
       mode:
         output: true
       inverted: true
-  - platform: gpio
-    id: relayGateOpen
-    name: "Switch Gate Open"
-    pin:
-      mcp23xxx: mcpRelays
-      number: 5
-      mode:
-        output: true
-      inverted: true
-  - platform: gpio
-    id: relayGateClose
-    name: "Switch Gate Close"
-    pin:
-      mcp23xxx: mcpRelays
-      number: 6
-      mode:
-        output: true
-      inverted: true
-
+#  - platform: gpio
+#    id: relayOutsideGate
+#    name: "Switch Outside Gate"
+#    pin:
+#      mcp23xxx: mcpRelays
+#      number: 5
+#      mode:
+#        output: true
+#      inverted: true
+#  - platform: gpio
+#    id: relayGateClose
+#    name: "Switch Gate Close"
+#    pin:
+#      mcp23xxx: mcpRelays
+#      number: 6
+#      mode:
+#        output: true
+#      inverted: true
   - platform: gpio
     id: mcp23017_reset
     name: "MCP23017 Reset"
@@ -283,6 +345,16 @@ switch:
       inverted: true # Maakt aansturen logischer (uit = normaal bedrijf/HIGH, aan = reset/LOW)
     restore_mode: ALWAYS_OFF
     internal: true
+
+# -----------------------------------------------------------------------------
+# Buttons
+# -----------------------------------------------------------------------------
+button:
+  - platform: output
+    id: btnOutsideGate
+    name: "btnOutsideGate"
+    output: relayOutsideGate
+    duration: 500ms
 
 # -----------------------------------------------------------------------------
 # Scripts
@@ -294,6 +366,11 @@ script:
       - switch.turn_on: relayBarnGate
       - delay: 1s
       - switch.turn_off: relayBarnGate
+
+  - id: toggleOutsideGate
+    mode: restart
+    then:
+      - button.press: btnOutsideGate
 
   - id: toggleSideLights
     mode: restart
