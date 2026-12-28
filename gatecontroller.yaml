@@ -178,7 +178,7 @@ binary_sensor:
         max_length: 3s
         then: 
           - logger.log: "btnCentreLights (Remote)! on_click-long"
-          - script.execute: toggleSideLights
+          - script.execute: toggleSideLightsRemote
   - platform: gpio
     id: btnBarnGateRemote
     name: "Button poort schuur (Remote)"
@@ -399,8 +399,22 @@ script:
   - id: toggleSideLights
     mode: restart
     then:
+      - script.stop: toggleSideLightsRemote
       - light.toggle: lightsSide
+  - id: toggleSideLightsRemote
+    mode: restart
+    then:
+      - if:
+          condition:
+            light.is_on: lightsSide
+          then:
+            - light.turn_off: lightsSide
+          else:
+            - light.turn_on: lightsSide
+            - delay: ${lightsDuration}
+            - light.turn_off: lightsSide
 
+        
   - id: toggleCentreLights
     mode: restart
     then:
