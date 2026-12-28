@@ -154,7 +154,7 @@ binary_sensor:
     on_press:
       then:
         - logger.log: "btnGate (Remote)!"
-        - script.execute: toggleOutsideGate
+        - script.execute: toggleBarnGate
   - platform: gpio
     id: btnCentreLightRemote
     name: "Button centraal licht (Remote)"
@@ -192,7 +192,7 @@ binary_sensor:
     on_press:
       then:
         - logger.log: "btnBarnGate (Remote)!"
-        - script.execute: toggleOutsideGate          
+        - script.execute: toggleBarnGate          
   - platform: gpio
     id: btnOutsideLight
     name: "Button Outside Lights"
