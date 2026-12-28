@@ -73,9 +73,6 @@ globals:
 # Text Sensors
 # -----------------------------------------------------------------------------
 text_sensor:
-  - platform: template
-    id: poort_status
-    name: "PoortStatus"
   - platform: homeassistant
     id: ha_poort_status
     entity_id: input_select.buiten_status_poort
