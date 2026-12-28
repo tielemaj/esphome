@@ -154,7 +154,19 @@ binary_sensor:
     on_press:
       then:
         - logger.log: "btnGate (Remote)!"
-        - script.execute: toggleBarnGate
+#        - script.execute: toggleBarnGate
+    on_click:
+      - min_length: 50ms
+        max_length: 750ms
+        then: 
+          - logger.log: "btnGate (Remote)! on_click"
+          - script.execute: toggleOutsideGatPartial
+      - min_length: 750ms
+        max_length: 3s
+        then: 
+          - logger.log: "btnGate (Remote)! on_click-long"
+          - script.execute: toggleOutsideGate
+          
   - platform: gpio
     id: btnCentreLightRemote
     name: "Button centraal licht (Remote)"
@@ -165,9 +177,6 @@ binary_sensor:
         input: true
         pullup: true
       inverted: false
-    on_press:
-      then:
-        - logger.log: "btnCentreLights (Remote)!"        
     on_click:
       - min_length: 50ms
         max_length: 750ms
@@ -287,7 +296,7 @@ output:
         output: true
       inverted: true
   - platform: gpio
-    id: relayOutsideGate
+    id: relayOutsideGatePartial
     pin:
       mcp23xxx: mcpRelays
       number: 5
@@ -295,21 +304,21 @@ output:
         output: true
       inverted: true
   - platform: gpio
-    id: relayOutsideGateOpen
+    id: relayOutsideGate
     pin:
       mcp23xxx: mcpRelays
       number: 6
       mode:
         output: true
       inverted: true
-  - platform: gpio
-    id: relayOutsideGateClose
-    pin:
-      mcp23xxx: mcpRelays
-      number: 7
-      mode:
-        output: true
-      inverted: true
+#  - platform: gpio
+#    id: relayOutsideGateClose
+#    pin:
+#      mcp23xxx: mcpRelays
+#      number: 7
+#      mode:
+#        output: true
+#      inverted: true
   - platform: gpio
     id: relayBarnGate
     pin:
@@ -358,23 +367,23 @@ switch:
 # -----------------------------------------------------------------------------
 button:
   - platform: output
-    id: btnOutsideGate
+    id: btnOutsideGatePartial
     name: "Outside Gate Partial"
+    output: relayOutsideGatePartial
+    duration: 500ms
+    internal: true
+  - platform: output
+    id: btnOutsideGate
+    name: "Outside Gate"
     output: relayOutsideGate
     duration: 500ms
     internal: true
-  - platform: output
-    id: btnOutsideGateOpen
-    name: "Outside Gate Open"
-    output: relayOutsideGateOpen
-    duration: 500ms
-    internal: true
-  - platform: output
-    id: btnOutsideGateClose
-    name: "Outside Gate Close"
-    output: relayOutsideGateClose
-    duration: 500ms
-    internal: true
+#  - platform: output
+#    id: btnOutsideGateClose
+#    name: "Outside Gate Close"
+#    output: relayOutsideGateClose
+#    duration: 500ms
+#    internal: true
   - platform: output
     id: btnBarnGateRelay
     name: "Barn Gate"
@@ -392,6 +401,10 @@ script:
       - button.press: btnBarnGateRelay
 
   - id: toggleOutsideGate
+    mode: restart
+    then:
+      - button.press: btnOutsideGatePartial
+  - id: toggleOutsideGatPartial
     mode: restart
     then:
       - button.press: btnOutsideGate
