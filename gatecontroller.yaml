@@ -76,6 +76,10 @@ text_sensor:
   - platform: template
     id: poort_status
     name: "PoortStatus"
+  - platform: homeassistant
+    id: ha_poort_status
+    entity_id: input_select.buiten_status_poort
+    name: "Poort Status"
 
 # -----------------------------------------------------------------------------
 # Sensors
@@ -97,10 +101,10 @@ sensor:
             if (x == 0.0) {
               // De timeout van 5s is bereikt (geen pulsen meer)
               if (id(was_dalend)) {
-                id(poort_status).publish_state("Closed");
+                id(ha_poort_status).publish_state("Closed");
               }
               if (id(was_stijgend)) {
-                id(poort_status).publish_state("Open");
+                id(ha_poort_status).publish_state("Open");
               }
               id(was_dalend) = false;
               id(was_stijgend) = false;
@@ -109,13 +113,13 @@ sensor:
                 ESP_LOGD("custom", "x: %f", x);
                 ESP_LOGD("custom", "vorige_freq: %f", id(vorige_freq));
                 // Frequentie stijgt
-                id(poort_status).publish_state("opening");
+                id(ha_poort_status).publish_state("opening");
                 id(was_dalend) = false;
                 id(was_stijgend) = true;
               }
             } else if (x < id(vorige_freq) - marge) {
               // Frequentie daalt
-              id(poort_status).publish_state("closing");
+              id(ha_poort_status).publish_state("Closing");
               id(was_dalend) = true;
               id(was_stijgend) = false;
             }
