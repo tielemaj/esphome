@@ -72,7 +72,7 @@ globals:
 # -----------------------------------------------------------------------------
 # Text Sensors
 # -----------------------------------------------------------------------------
-text_sensor:
+select:
   - platform: homeassistant
     id: ha_poort_status
     entity_id: input_select.buiten_status_poort
