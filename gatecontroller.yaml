@@ -141,7 +141,19 @@ binary_sensor:
     on_press:
       then:
         - logger.log: "BtnOutsideLight (Remote)!"
-        - script.execute: toggleOutsideLightsRemote
+        #- script.execute: toggleOutsideLightsRemote
+    on_click:
+      - min_length: 10ms
+        max_length: 750ms
+        then: 
+          - logger.log: "BtnOutsideLight (Remote)! on_click"
+          - script.execute: toggleOutsideLightsRemote
+      - min_length: 750ms
+        max_length: 3s
+        then: 
+          - logger.log: "BtnOutsideLight (Remote)! on_click-long"
+          - script.execute: toggleAllOutsideLightsRemote
+
   - platform: gpio
     id: btnGateRemote
     name: "Button poort (Remote)"
@@ -157,7 +169,7 @@ binary_sensor:
         - logger.log: "btnGate (Remote)!"
 #        - script.execute: toggleBarnGate
     on_click:
-      - min_length: 50ms
+      - min_length: 10ms
         max_length: 750ms
         then: 
           - logger.log: "btnGate (Remote)! on_click"
@@ -349,6 +361,9 @@ light:
       - output.turn_on: relayLightsOutside2
     on_turn_off:
       - output.turn_off: relayLightsOutside2
+  - platform: homeassistant
+    id: lightBackdoor
+    entity_id: light.keuken_nikobtnhalachter_l2
         
 # -----------------------------------------------------------------------------
 # Switches
@@ -450,6 +465,7 @@ script:
     mode: restart
     then:
       - script.stop: toggleOutsideLightsRemote
+      - script.stop: toggleAllOutsideLightsRemote
       - light.toggle: lightsOutside
   - id: toggleOutsideLightsRemote
     mode: restart
@@ -463,4 +479,18 @@ script:
             - light.turn_on: lightsOutside
             - delay: ${lightsDuration}
             - light.turn_off: lightsOutside              
-              
+  - id: toggleAllOutsideLightsRemote
+    mode: restart
+    then:
+      - if:
+          condition:
+            - light.is_on: lightsOutside
+          then:
+            - light.turn_off: lightsOutside
+            - light.turn_off: lightBackdoor
+          else:
+            - light.turn_on: lightsOutside
+            - light.turn_on: lightBackdoor
+            - delay: ${lightsDuration}
+            - light.turn_off: lightsOutside                            
+            - light.turn_off: lightBackdoor                            
