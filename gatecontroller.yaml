@@ -98,7 +98,10 @@ sensor:
             if (x == 0.0) {
               // De timeout van 5s is bereikt (geen pulsen meer)
               if (id(was_dalend)) {
-                id(ha_poort_status).publish_state("Closed");
+                auto call = id(ha_poort_status).make_call();
+                call.set_option("Closed");
+                call.perform();
+                //id(ha_poort_status).publish_state("Closed");
                 id(vorige_freq) = x;
               }
               if (id(was_stijgend)) {
