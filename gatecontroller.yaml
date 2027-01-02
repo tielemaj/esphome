@@ -70,7 +70,7 @@ globals:
     initial_value: 'false'
 
 # -----------------------------------------------------------------------------
-# Text Sensors
+# Select
 # -----------------------------------------------------------------------------
 select:
   - platform: homeassistant
@@ -101,11 +101,12 @@ sensor:
                 auto call = id(ha_poort_status).make_call();
                 call.set_option("Closed");
                 call.perform();
-                //id(ha_poort_status).publish_state("Closed");
                 id(vorige_freq) = x;
               }
               if (id(was_stijgend)) {
-                id(ha_poort_status).publish_state("Open");
+                  auto call = id(ha_poort_status).make_call();
+                  call.set_option("Open");
+                  call.perform();
               }
               id(was_dalend) = false;
               id(was_stijgend) = false;
@@ -114,14 +115,18 @@ sensor:
                 ESP_LOGD("custom", "x: %f", x);
                 ESP_LOGD("custom", "vorige_freq: %f", id(vorige_freq));
                 // Frequentie stijgt
-                id(ha_poort_status).publish_state("Opening");
+                auto call = id(ha_poort_status).make_call();
+                call.set_option("Opening");
+                call.perform();
                 id(was_dalend) = false;
                 id(was_stijgend) = true;
               //}
               id(vorige_freq) = x;
             } else if (x < id(vorige_freq) - marge) {
               // Frequentie daalt
-              id(ha_poort_status).publish_state("Closing");
+              auto call = id(ha_poort_status).make_call();
+              call.set_option("Closing");
+              call.perform();
               id(was_dalend) = true;
               id(was_stijgend) = false;
               id(vorige_freq) = x;
